@@ -112,24 +112,23 @@ export const Dialog: React.FC<DialogProps> = ({
             ]}
             pointerEvents={visible ? 'auto' : 'none'}
         >
-            <TouchableWithoutFeedback onPress={handleBackdropPress}>
-                <View style={[styles.overlay, { backgroundColor: theme.overlay }]}>
-                    <TouchableWithoutFeedback onPress={(e) => e.stopPropagation?.()}>
-                        <View
-                            style={[
-                                styles.dialogContainer,
-                                {
-                                    backgroundColor: theme.surface,
-                                    shadowColor: theme.shadow
-                                },
-                                style
-                            ]}
-                        >
-                            {children}
-                        </View>
-                    </TouchableWithoutFeedback>
+            <View style={[styles.overlay, { backgroundColor: theme.overlay }]}>
+                <TouchableWithoutFeedback onPress={handleBackdropPress}>
+                    <View style={StyleSheet.absoluteFill} />
+                </TouchableWithoutFeedback>
+                <View
+                    style={[
+                        styles.dialogContainer,
+                        {
+                            backgroundColor: theme.surface,
+                            shadowColor: theme.shadow
+                        },
+                        style
+                    ]}
+                >
+                    {children}
                 </View>
-            </TouchableWithoutFeedback>
+            </View>
         </Animated.View>
     );
 };
@@ -148,6 +147,7 @@ const styles = StyleSheet.create({
     dialogContainer: {
         width: '100%',
         maxWidth: 400,
+        maxHeight: '85%',
         borderRadius: 16,
         padding: 24,
         elevation: 5,
