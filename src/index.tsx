@@ -66,8 +66,10 @@ export const Dialog: React.FC<DialogProps> = ({
                 toValue: 0,
                 duration: 150,
                 useNativeDriver: true
-            }).start(() => {
-                setMounted(false);
+            }).start(({ finished }) => {
+                if (finished) {
+                    setMounted(false);
+                }
             });
         }
     }, [visible, opacity]);
