@@ -5,6 +5,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "@codexporer.io/expo-app-theme": "*"
+    "@codexporer.io/expo-app-theme": "*",
+    "@codexporer.io/expo-keyboard-avoiding-view": "*"
   }
 }

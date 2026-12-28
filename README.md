@@ -12,6 +12,7 @@ A lightweight, animated modal dialog overlay system for Expo and React Native ap
 - **Backdrop Press Detection**: Tap-outside dismissal with inner container event stoppage.
 - **Sub-components**: Comes with `<DialogContent />` and `<DialogActions />` for consistent layout.
 - **Dynamic Theming**: Automatically styled via `@codexporer.io/expo-app-theme`.
+- **Keyboard Avoidance**: Wraps the overlay in `<KeyboardAvoidingView>` from `@codexporer.io/expo-keyboard-avoiding-view` so dialogs with inputs stay visible above the keyboard.
 
 ---
 
@@ -21,6 +22,7 @@ All peer dependencies must be installed in consuming projects:
 - `react`: `*`
 - `react-native`: `*`
 - `@codexporer.io/expo-app-theme`: `*`
+- `@codexporer.io/expo-keyboard-avoiding-view`: `*`
 
 ---
 

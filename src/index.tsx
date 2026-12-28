@@ -5,12 +5,11 @@ import {
     Animated,
     BackHandler,
     TouchableWithoutFeedback,
-    KeyboardAvoidingView,
-    Platform,
     StyleProp,
     ViewStyle
 } from 'react-native';
 import { useAppTheme } from '@codexporer.io/expo-app-theme';
+import { KeyboardAvoidingView } from '@codexporer.io/expo-keyboard-avoiding-view';
 
 export interface DialogProps {
     visible: boolean;
@@ -116,10 +115,7 @@ export const Dialog: React.FC<DialogProps> = ({
             ]}
             pointerEvents={visible ? 'auto' : 'none'}
         >
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={styles.keyboardAvoiding}
-            >
+            <KeyboardAvoidingView style={styles.keyboardAvoiding}>
                 <View style={[styles.overlay, { backgroundColor: theme.overlay }]}>
                     <TouchableWithoutFeedback onPress={handleBackdropPress}>
                         <View style={StyleSheet.absoluteFill} />
