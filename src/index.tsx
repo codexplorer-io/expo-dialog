@@ -5,6 +5,8 @@ import {
     Animated,
     BackHandler,
     TouchableWithoutFeedback,
+    KeyboardAvoidingView,
+    Platform,
     StyleProp,
     ViewStyle
 } from 'react-native';
@@ -114,23 +116,28 @@ export const Dialog: React.FC<DialogProps> = ({
             ]}
             pointerEvents={visible ? 'auto' : 'none'}
         >
-            <View style={[styles.overlay, { backgroundColor: theme.overlay }]}>
-                <TouchableWithoutFeedback onPress={handleBackdropPress}>
-                    <View style={StyleSheet.absoluteFill} />
-                </TouchableWithoutFeedback>
-                <View
-                    style={[
-                        styles.dialogContainer,
-                        {
-                            backgroundColor: theme.surface,
-                            shadowColor: theme.shadow
-                        },
-                        style
-                    ]}
-                >
-                    {children}
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={styles.keyboardAvoiding}
+            >
+                <View style={[styles.overlay, { backgroundColor: theme.overlay }]}>
+                    <TouchableWithoutFeedback onPress={handleBackdropPress}>
+                        <View style={StyleSheet.absoluteFill} />
+                    </TouchableWithoutFeedback>
+                    <View
+                        style={[
+                            styles.dialogContainer,
+                            {
+                                backgroundColor: theme.surface,
+                                shadowColor: theme.shadow
+                            },
+                            style
+                        ]}
+                    >
+                        {children}
+                    </View>
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Animated.View>
     );
 };
@@ -139,6 +146,9 @@ const styles = StyleSheet.create({
     overlayContainer: {
         zIndex: 99999,
         elevation: 99999,
+    },
+    keyboardAvoiding: {
+        flex: 1,
     },
     overlay: {
         flex: 1,
